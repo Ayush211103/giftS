@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paperly — Stationery &amp; Gifts</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F4;
+    --sage: #8FAF8C;
+    --sage-light: #C8DCC6;
+    --rose: #E8B4A0;
+    --rose-deep: #D4876E;
+    --ink: #1C1C1E;
+    --sand: #D4C5B0;
+    --sand-light: #EDE7DD;
+    --white: #FFFFFF;
+    --text-muted: #7A7068;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,248,244,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand-light);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--ink); text-decoration: none; letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--rose-deep); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500; color: var(--ink);
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose-deep); }
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .nav-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background 0.2s;
+    font-size: 1.1rem;
+  }
+  .nav-icon:hover { background: var(--sand-light); }
+  .cart-btn {
+    background: var(--ink); color: var(--white);
+    border: none; padding: 10px 22px; border-radius: 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cart-btn:hover { background: var(--rose-deep); transform: translateY(-1px); }
+  .cart-count {
+    background: var(--rose); color: var(--ink);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 0.7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 48px 60px;
+    gap: 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.35; pointer-events: none; z-index: 0;
+  }
+  .blob1 { width: 480px; height: 480px; background: var(--rose); top: -100px; right: 200px; }
+  .blob2 { width: 320px; height: 320px; background: var(--sage); bottom: 50px; left: -80px; }
+  .blob3 { width: 200px; height: 200px; background: var(--sand); top: 200px; right: 80px; }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--sage-light); color: #3d6b3a;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; line-height: 1.12;
+    margin-bottom: 20px; letter-spacing: -1px;
+  }
+  .hero-title em { font-style: italic; color: var(--rose-deep); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.7; max-width: 420px; margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 14px 32px; border-radius: 32px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--rose-deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,135,110,0.35); }
+  .btn-outline {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: 14px 32px; border-radius: 32px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 48px;
+    padding-top: 36px; border-top: 1px solid var(--sand);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--ink);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px; height: 520px;
+  }
+  .hero-card {
+    border-radius: 20px; overflow: hidden;
+    position: relative; cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .hero-card:hover { transform: scale(1.03); }
+  .hero-card.large { grid-row: 1 / 3; }
+  .hero-card-img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .hero-card-label {
+    position: absolute; bottom: 14px; left: 14px;
+    background: rgba(250,248,244,0.92); backdrop-filter: blur(8px);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; color: var(--ink);
+  }
+
+  /* Fake product cards with CSS illustrations */
+  .pcard { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+  .pc1 { background: linear-gradient(135deg, #F2E8E2 0%, #E8D5CC 100%); }
+  .pc2 { background: linear-gradient(135deg, #E8F0E8 0%, #D0E4CF 100%); }
+  .pc3 { background: linear-gradient(135deg, #EDE5D8 0%, #DDD0BE 100%); }
+  .pc4 { background: linear-gradient(135deg, #F4ECE0 0%, #EADECF 100%); }
+  .pcard-icon { font-size: 3.5rem; }
+  .pcard-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  .pcard-price { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Floating sticker — signature element */
+  .sticker {
+    position: absolute; z-index: 10;
+    background: var(--white); border-radius: 16px;
+    padding: 10px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    font-size: 0.8rem; font-weight: 600;
+    animation: floatY 4s ease-in-out infinite;
+    white-space: nowrap;
+  }
+  .sticker-1 { top: -20px; right: 20px; animation-delay: 0s; }
+  .sticker-2 { bottom: 30px; left: -30px; animation-delay: 1.5s; background: var(--sage-light); }
+  .sticker-3 { top: 50%; right: -40px; animation-delay: 0.8s; background: #FFF0EB; }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* ── CATEGORIES ── */
+  .section { padding: 80px 48px; }
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--rose-deep); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 700;
+    line-height: 1.2; letter-spacing: -0.5px;
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+
+  .categories-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .cat-card {
+    border-radius: 20px; padding: 32px 24px;
+    text-align: center; cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none; color: var(--ink);
+  }
+  .cat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .cat-card.sage { background: var(--sage-light); }
+  .cat-card.rose { background: #F8E8E0; }
+  .cat-card.sand { background: var(--sand-light); }
+  .cat-card.mint { background: #E0F0EC; }
+  .cat-icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+  .cat-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+  .cat-count { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--white); padding: 80px 48px; }
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+  }
+  .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-tab {
+    padding: 8px 20px; border-radius: 24px; border: 1.5px solid var(--sand);
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; background: transparent; color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--ink); color: var(--white); border-color: var(--ink);
+  }
+  .view-all {
+    font-size: 0.875rem; font-weight: 500; color: var(--rose-deep);
+    text-decoration: none; display: flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .view-all:hover { gap: 10px; }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .product-card {
+    border-radius: 20px; overflow: hidden;
+    background: var(--cream); cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .product-img {
+    height: 220px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+  }
+  .product-img-icon { font-size: 4rem; }
+  .product-img-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .badge-new { background: var(--sage); color: var(--white); }
+  .badge-hot { background: var(--rose-deep); color: var(--white); }
+  .badge-sale { background: #F5C842; color: var(--ink); }
+  .wishlist-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .wishlist-btn:hover { background: var(--white); transform: scale(1.1); }
+
+  .product-info { padding: 16px 18px 18px; }
+  .product-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; line-height: 1.3; margin-bottom: 10px; }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .product-price .original { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+  .add-to-cart {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--ink); color: var(--white);
+    border: none; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .add-to-cart:hover { background: var(--rose-deep); transform: scale(1.1); }
+
+  /* ── GIFT BANNER ── */
+  .gift-banner {
+    margin: 0 48px 80px;
+    background: var(--ink); border-radius: 28px;
+    padding: 64px 64px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 40px;
+    position: relative; overflow: hidden;
+  }
+  .gift-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(232,180,160,0.25) 0%, transparent 60%);
+  }
+  .gift-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--white); font-weight: 700; line-height: 1.2;
+    margin-bottom: 12px; position: relative; z-index: 1;
+  }
+  .gift-title em { color: var(--rose); font-style: italic; }
+  .gift-sub { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.6; position: relative; z-index: 1; max-width: 480px; }
+  .gift-visual { font-size: 6rem; position: relative; z-index: 1; }
+  .btn-light {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); color: var(--ink);
+    padding: 13px 28px; border-radius: 32px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; margin-top: 24px; position: relative; z-index: 1;
+    transition: all 0.2s;
+  }
+  .btn-light:hover { background: var(--rose); color: var(--white); transform: translateY(-2px); }
+
+  /* ── WHY US ── */
+  .why-section { padding: 80px 48px; background: var(--sand-light); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 52px; }
+  .why-card {
+    background: var(--white); border-radius: 20px; padding: 32px 24px;
+    text-align: center;
+  }
+  .why-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+  .why-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 80px 48px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+  .testi-card {
+    background: var(--white); border-radius: 20px; padding: 28px;
+    border: 1px solid var(--sand-light);
+  }
+  .testi-stars { color: #F5C842; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: 0.925rem; line-height: 1.7; color: var(--ink); margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .av1 { background: var(--sage-light); }
+  .av2 { background: #F8E8E0; }
+  .av3 { background: var(--sand-light); }
+  .testi-name { font-weight: 600; font-size: 0.875rem; }
+  .testi-role { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    margin: 0 48px 80px;
+    background: linear-gradient(135deg, #E8F0E8 0%, #D0E4CF 100%);
+    border-radius: 28px; padding: 56px;
+    text-align: center;
+  }
+  .newsletter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; margin-bottom: 10px;
+  }
+  .newsletter-sub { color: var(--text-muted); margin-bottom: 28px; font-size: 0.95rem; }
+  .newsletter-form { display: flex; gap: 12px; justify-content: center; max-width: 440px; margin: 0 auto; }
+  .newsletter-input {
+    flex: 1; padding: 13px 20px; border-radius: 32px;
+    border: 1.5px solid var(--sand); background: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-input:focus { border-color: var(--sage); }
+  .newsletter-btn {
+    padding: 13px 24px; border-radius: 32px;
+    background: var(--ink); color: var(--white); border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { background: #3d6b3a; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--white);
+    padding: 64px 48px 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 52px;
+  }
+  .footer-brand { }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--white);
+    letter-spacing: -0.5px; margin-bottom: 14px;
+  }
+  .footer-logo span { color: var(--rose); }
+  .footer-desc { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 24px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-link:hover { border-color: var(--rose); background: rgba(232,180,160,0.15); }
+  .footer-col-title { font-weight: 600; font-size: 0.875rem; margin-bottom: 20px; letter-spacing: 0.3px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rose); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .payment-icons { display: flex; gap: 8px; }
+  .payment-icon {
+    background: rgba(255,255,255,0.1); border-radius: 6px;
+    padding: 4px 10px; font-size: 0.72rem; color: rgba(255,255,255,0.6);
+    font-weight: 600;
+  }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: -420px; bottom: 0;
+    width: 400px; background: var(--white);
+    z-index: 201; padding: 32px;
+    transition: right 0.35s cubic-bezier(.25,.8,.25,1);
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .cart-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+  .cart-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--sand-light); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    transition: background 0.2s;
+  }
+  .cart-close:hover { background: var(--sand); }
+  .cart-empty { text-align: center; padding: 60px 0; color: var(--text-muted); }
+  .cart-empty-icon { font-size: 3rem; margin-bottom: 12px; }
+  .cart-item { display: flex; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--sand-light); align-items: center; }
+  .cart-item-img { width: 64px; height: 64px; border-radius: 12px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+  .cart-item-price { color: var(--text-muted); font-size: 0.8rem; }
+  .cart-item-remove { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; padding: 4px; transition: color 0.2s; }
+  .cart-item-remove:hover { color: var(--rose-deep); }
+  .cart-footer { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--sand-light); }
+  .cart-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
+  .checkout-btn {
+    width: 100%; padding: 15px; border-radius: 32px;
+    background: var(--ink); color: var(--white); border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: var(--rose-deep); }
+
+  /* ── NOTIFICATION ── */
+  .notif {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--ink); color: var(--white);
+    padding: 12px 24px; border-radius: 32px;
+    font-size: 0.875rem; font-weight: 500;
+    z-index: 300; transition: transform 0.35s cubic-bezier(.25,.8,.25,1);
+    white-space: nowrap; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .notif.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-sub { max-width: 100%; margin-left: auto; margin-right: auto; }
+    .hero-ctas { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { max-width: 480px; margin: 0 auto; height: 380px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 90px 20px 40px; }
+    .section { padding: 56px 20px; }
+    .products-section { padding: 56px 20px; }
+    .gift-banner, .newsletter { margin: 0 20px 56px; padding: 40px 28px; }
+    .gift-banner { grid-template-columns: 1fr; }
+    .gift-visual { display: none; }
+    footer { padding: 48px 20px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .sticker-3 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Paper<span>ly</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#products">New Arrivals</a></li>
+    <li><a href="#gifts">Gift Sets</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-icon">🔍</div>
+    <div class="nav-icon">👤</div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob1 hero-bg-blob"></div>
+  <div class="blob2 hero-bg-blob"></div>
+  <div class="blob3 hero-bg-blob"></div>
+
+  <div class="hero-text">
+    <span class="hero-eyebrow">✨ New Collection 2026</span>
+    <h1 class="hero-title">
+      Gifts that feel<br><em>genuinely</em><br>thoughtful
+    </h1>
+    <p class="hero-sub">
+      Stationery, lunchboxes, and bottles curated for people who believe even everyday things deserve a little joy.
+    </p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">Shop Now →</a>
+      <a href="#gifts" class="btn-outline">Gift Sets</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Average rating</div>
+      </div>
+      <div>
+        <div class="stat-num">12k+</div>
+        <div class="stat-label">Happy customers</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Products</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Floating stickers — signature element -->
+    <div class="sticker sticker-1">🎁 Perfect for gifting!</div>
+    <div class="sticker sticker-2">🌿 Eco-friendly</div>
+    <div class="sticker sticker-3">⭐ Bestseller</div>
+
+    <div class="hero-card large" onclick="addToCart('Pastel Stationery Set', '₹649')">
+      <div class="pcard pc1">
+        <div class="pcard-icon">📓</div>
+        <div class="pcard-name">Pastel Stationery Set</div>
+        <div class="pcard-price">Starting ₹649</div>
+      </div>
+      <span class="hero-card-label">✨ Stationery</span>
+    </div>
+    <div class="hero-card" onclick="addToCart('Sage Lunchbox', '₹899')">
+      <div class="pcard pc2">
+        <div class="pcard-icon">🍱</div>
+        <div class="pcard-name">Sage Lunchbox</div>
+        <div class="pcard-price">₹899</div>
+      </div>
+      <span class="hero-card-label">🍱 Lunchbox</span>
+    </div>
+    <div class="hero-card" onclick="addToCart('Rose Bottle', '₹749')">
+      <div class="pcard pc3">
+        <div class="pcard-icon">💧</div>
+        <div class="pcard-name">Rose Water Bottle</div>
+        <div class="pcard-price">₹749</div>
+      </div>
+      <span class="hero-card-label">💧 Bottles</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-header">
+    <div class="section-eyebrow">Browse by Category</div>
+    <h2 class="section-title">Shop what you <em>love</em></h2>
+  </div>
+  <div class="categories-grid">
+    <a href="#products" class="cat-card sage">
+      <span class="cat-icon">✏️</span>
+      <div class="cat-name">Stationery</div>
+      <div class="cat-count">86 products</div>
+    </a>
+    <a href="#products" class="cat-card rose">
+      <span class="cat-icon">🎁</span>
+      <div class="cat-name">Gift Sets</div>
+      <div class="cat-count">34 products</div>
+    </a>
+    <a href="#products" class="cat-card sand">
+      <span class="cat-icon">🍱</span>
+      <div class="cat-name">Lunchboxes</div>
+      <div class="cat-count">52 products</div>
+    </a>
+    <a href="#products" class="cat-card mint">
+      <span class="cat-icon">💧</span>
+      <div class="cat-name">Bottles</div>
+      <div class="cat-count">41 products</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-eyebrow" style="text-align:left;margin-bottom:8px;">Our Picks</div>
+      <h2 class="section-title" style="text-align:left;">Trending right now</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:16px;">
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter(this,'All')">All</button>
+        <button class="filter-tab" onclick="setFilter(this,'Stationery')">Stationery</button>
+        <button class="filter-tab" onclick="setFilter(this,'Lunchbox')">Lunchbox</button>
+        <button class="filter-tab" onclick="setFilter(this,'Bottle')">Bottle</button>
+        <button class="filter-tab" onclick="setFilter(this,'Gifts')">Gifts</button>
+      </div>
+      <a href="#" class="view-all">View all products →</a>
+    </div>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+      <div class="product-card">
+        <div class="product-img" style="background:#F2E8E2;">
+          <span class="product-img-icon">📔</span>
+          <span class="product-img-sub">🌸 Stationery</span>
+          <span class="product-badge badge-new">NEW</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Stationery</div>
+          <div class="product-name">Wildflower Journal</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹449
+              
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Wildflower Journal','₹449')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#E8F0E8;">
+          <span class="product-img-icon">🖊️</span>
+          <span class="product-img-sub">✏️ Stationery</span>
+          <span class="product-badge badge-sale">SALE</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Stationery</div>
+          <div class="product-name">Pastel Pen Set</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹299
+              <span class="original">₹349</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Pastel Pen Set','₹299')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#D0E4CF;">
+          <span class="product-img-icon">🍱</span>
+          <span class="product-img-sub">🌿 Lunchbox</span>
+          <span class="product-badge badge-hot">HOT</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Lunchbox</div>
+          <div class="product-name">Sage Lunchbox (2 tier)</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹899
+              <span class="original">₹1099</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Sage Lunchbox (2 tier)','₹899')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#F8E8E0;">
+          <span class="product-img-icon">💧</span>
+          <span class="product-img-sub">🌸 Bottle</span>
+          <span class="product-badge badge-new">NEW</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Bottle</div>
+          <div class="product-name">Blush Water Bottle 750ml</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹749
+              
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Blush Water Bottle 750ml','₹749')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#EDE5D8;">
+          <span class="product-img-icon">🎁</span>
+          <span class="product-img-sub">⭐ Gifts</span>
+          <span class="product-badge badge-hot">HOT</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Gifts</div>
+          <div class="product-name">Study Buddy Gift Set</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹1299
+              <span class="original">₹1599</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Study Buddy Gift Set','₹1299')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#FFF5E0;">
+          <span class="product-img-icon">📌</span>
+          <span class="product-img-sub">💛 Stationery</span>
+          
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Stationery</div>
+          <div class="product-name">Mini Sticky Notes Pack</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹199
+              
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Mini Sticky Notes Pack','₹199')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#E8F0E8;">
+          <span class="product-img-icon">☕</span>
+          <span class="product-img-sub">🍃 Bottle</span>
+          <span class="product-badge badge-new">NEW</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Bottle</div>
+          <div class="product-name">Insulated Tumbler 500ml</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹849
+              
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Insulated Tumbler 500ml','₹849')">+</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card">
+        <div class="product-img" style="background:#F8E8E0;">
+          <span class="product-img-icon">🎀</span>
+          <span class="product-img-sub">🎂 Gifts</span>
+          <span class="product-badge badge-sale">SALE</span>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Gifts</div>
+          <div class="product-name">Birthday Gift Box</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹1899
+              <span class="original">₹2299</span>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Birthday Gift Box','₹1899')">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- GIFT BANNER -->
+<div class="gift-banner" id="gifts">
+  <div>
+    <h2 class="gift-title">Make someone's day with a <em>curated gift set</em></h2>
+    <p class="gift-sub">Choose from our handpicked bundles — each wrapped beautifully and ready to delight. Perfect for birthdays, festivals, and "just because" moments.</p>
+    <a href="#products" class="btn-light">Explore Gift Sets →</a>
+  </div>
+  <div class="gift-visual">🎀</div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="section-header">
+    <div class="section-eyebrow">Why Paperly</div>
+    <h2 class="section-title">Joy in every <em>detail</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🚀</div>
+      <div class="why-title">Fast Delivery</div>
+      <div class="why-desc">Get your order delivered across India in 2–4 business days with real-time tracking.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">Thoughtful Design</div>
+      <div class="why-desc">Every product is chosen for its beauty, quality, and ability to spark a little happiness.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <div class="why-title">Eco-Conscious</div>
+      <div class="why-desc">We prioritize sustainable materials and minimal packaging — good for you and the planet.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Friendly Support</div>
+      <div class="why-desc">Real humans ready to help via WhatsApp, chat, or email — 9 AM to 9 PM, every day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section">
+  <div class="section-header">
+    <div class="section-eyebrow">Customer Love</div>
+    <h2 class="section-title">People are <em>talking</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Ordered a stationery set for my daughter — the packaging alone made her squeal! Absolutely beautiful quality. Will definitely be ordering again."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">👩</div>
+        <div>
+          <div class="testi-name">Priya Mehta</div>
+          <div class="testi-role">Mumbai · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The insulated lunchbox keeps my food warm for 6 hours. I've gotten so many compliments on it at the office. The sage colour is stunning!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">👨</div>
+        <div>
+          <div class="testi-name">Arjun Shah</div>
+          <div class="testi-role">Ahmedabad · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Sent a gift set to my best friend in Bangalore — it arrived wrapped so nicely. She loved it so much she ordered two more herself. Highly recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">👩</div>
+        <div>
+          <div class="testi-name">Riya Patel</div>
+          <div class="testi-role">Delhi · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="section-eyebrow">Stay in the loop</div>
+  <h2 class="newsletter-title">Get ₹100 off your first order 🎉</h2>
+  <p class="newsletter-sub">Subscribe for new arrivals, exclusive offers, and gifting inspiration.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="your@email.com">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Paper<span>ly</span></div>
+      <p class="footer-desc">Stationery, gifts, lunchboxes &amp; bottles — thoughtfully curated for people who love beautiful, everyday things.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">🐦</a>
+        <a class="social-link" href="#">💼</a>
+        <a class="social-link" href="#">▶️</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Stationery</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Lunchboxes</a></li>
+        <li><a href="#">Water Bottles</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns &amp; Refunds</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">WhatsApp Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Paperly</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Paperly. Made with ♥ in India.</div>
+    <div class="payment-icons">
+      <span class="payment-icon">UPI</span>
+      <span class="payment-icon">Visa</span>
+      <span class="payment-icon">MC</span>
+      <span class="payment-icon">PayTM</span>
+      <span class="payment-icon">COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart 🛒</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍️</div>
+      <div>Your cart is empty</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">Add something lovely!</div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">✅ Added to cart!</div>
+
+<script>
+  // ── PRODUCTS DATA ──
+  const allProducts = [
+    { id:1, name:'Wildflower Journal', cat:'Stationery', price:449, original:null, badge:'new', icon:'📔', bg:'#F2E8E2', emoji:'🌸' },
+    { id:2, name:'Pastel Pen Set', cat:'Stationery', price:299, original:349, badge:'sale', icon:'🖊️', bg:'#E8F0E8', emoji:'✏️' },
+    { id:3, name:'Sage Lunchbox (2 tier)', cat:'Lunchbox', price:899, original:1099, badge:'hot', icon:'🍱', bg:'#D0E4CF', emoji:'🌿' },
+    { id:4, name:'Blush Water Bottle 750ml', cat:'Bottle', price:749, original:null, badge:'new', icon:'💧', bg:'#F8E8E0', emoji:'🌸' },
+    { id:5, name:'Study Buddy Gift Set', cat:'Gifts', price:1299, original:1599, badge:'hot', icon:'🎁', bg:'#EDE5D8', emoji:'⭐' },
+    { id:6, name:'Mini Sticky Notes Pack', cat:'Stationery', price:199, original:null, badge:null, icon:'📌', bg:'#FFF5E0', emoji:'💛' },
+    { id:7, name:'Insulated Tumbler 500ml', cat:'Bottle', price:849, original:null, badge:'new', icon:'☕', bg:'#E8F0E8', emoji:'🍃' },
+    { id:8, name:'Birthday Gift Box', cat:'Gifts', price:1899, original:2299, badge:'sale', icon:'🎀', bg:'#F8E8E0', emoji:'🎂' },
+  ];
+
+  let cart = [];
+  let activeFilter = 'All';
+
+  function renderProducts(filter) {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'All' ? allProducts : allProducts.filter(p => p.cat === filter);
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card">
+        <div class="product-img" style="background:${p.bg};">
+          <span class="product-img-icon">${p.icon}</span>
+          <span class="product-img-sub">${p.emoji} ${p.cat}</span>
+          ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge.toUpperCase()}</span>` : ''}
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">${p.cat}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-bottom">
+            <div class="product-price">
+              ₹${p.price}
+              ${p.original ? `<span class="original">₹${p.original}</span>` : ''}
+            </div>
+            <button class="add-to-cart" onclick="addToCart('${p.name}','₹${p.price}')">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setFilter(btn, filter) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = filter;
+    renderProducts(filter);
+  }
+
+  // ── CART LOGIC ──
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartUI();
+    showNotif(`${name} added to cart!`);
+  }
+
+  function removeFromCart(i) {
+    cart.splice(i, 1);
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const count = cart.length;
+    document.getElementById('cartCount').textContent = count;
+
+    const itemsEl = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+
+    if (count === 0) {
+      itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><div>Your cart is empty</div><div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">Add something lovely!</div></div>`;
+      footer.style.display = 'none';
+    } else {
+      const icons = { 'Pastel Stationery Set':'📓','Sage Lunchbox':'🍱','Rose Bottle':'💧' };
+      itemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div class="cart-item-img">${icons[item.name] || '🛍️'}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">${item.price}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">✕</button>
+        </div>
+      `).join('');
+      const total = cart.reduce((sum, item) => sum + parseInt(item.price.replace('₹','')), 0);
+      document.getElementById('cartTotal').textContent = `₹${total}`;
+      footer.style.display = 'block';
+    }
+  }
+
+  function toggleCart() {
+    document.getElementById('cartOverlay').classList.toggle('open');
+    document.getElementById('cartSidebar').classList.toggle('open');
+  }
+
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    n.textContent = `✅ ${msg}`;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 2400);
+  }
+
+  // Wishlist toggle
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('wishlist-btn')) {
+      e.target.textContent = e.target.textContent === '🤍' ? '❤️' : '🤍';
+    }
+  });
+
+  // Init
+  renderProducts('All');
+</script>
+
+
+</body></html>
